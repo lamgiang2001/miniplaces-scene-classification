@@ -1,0 +1,64 @@
+{
+  "args": {
+    "data_root": "C:\\Users\\lamgi\\OneDrive\\Desktop\\TCU\\TCU Fall 26\\Deep Learning\\miniplaces",
+    "image_root": null,
+    "model": "logreg",
+    "epochs": 5,
+    "batch_size": 128,
+    "val_fraction": 0.1,
+    "lr": 3e-05,
+    "weight_decay": 0.0001,
+    "num_workers": 4,
+    "seed": 42,
+    "out_dir": "results/sweep/lr3e-5",
+    "train_subset": 20000,
+    "val_subset": 2000,
+    "skip_test": true
+  },
+  "device": "cpu",
+  "params": 4915300,
+  "train_minutes": 2.858335030078888,
+  "val": {
+    "loss": 4.364506820678711,
+    "top1": 0.089,
+    "top5": 0.2335
+  },
+  "test": null,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 4.463024739837646,
+      "val_loss": 4.36036540222168,
+      "val_top1": 0.065,
+      "val_top5": 0.223
+    },
+    {
+      "epoch": 2,
+      "train_loss": 4.145700326538086,
+      "val_loss": 4.348518020629883,
+      "val_top1": 0.068,
+      "val_top5": 0.2205
+    },
+    {
+      "epoch": 3,
+      "train_loss": 3.980076902770996,
+      "val_loss": 4.37319253540039,
+      "val_top1": 0.08,
+      "val_top5": 0.212
+    },
+    {
+      "epoch": 4,
+      "train_loss": 3.828515302276611,
+      "val_loss": 4.364506820678711,
+      "val_top1": 0.089,
+      "val_top5": 0.2335
+    },
+    {
+      "epoch": 5,
+      "train_loss": 3.7137088829040525,
+      "val_loss": 4.393330551147461,
+      "val_top1": 0.0735,
+      "val_top5": 0.2255
+    }
+  ]
+}
