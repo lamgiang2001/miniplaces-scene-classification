@@ -6,8 +6,13 @@ Uses data_pipeline.py (same folder). Reports top-1 / top-5 accuracy on:
   - the held-out test set (official val/, evaluated once at the end with the
     checkpoint that had the best validation top-1)
 
-Example:
+Also reports macro F1, and writes per-image predictions, a confusion matrix and
+per-class precision/recall/F1 for both the validation split and the test set.
+
+Examples:
   python train.py --data_root /path/to/miniplaces --model cnn --epochs 15
+  # Re-score a finished run's saved checkpoint without retraining:
+  python train.py --data_root /path/to/miniplaces --model logreg --out_dir results/logreg_seed42 --eval_only
 """
 
 import argparse
@@ -53,7 +58,9 @@ def write_metrics_artifacts(history, out_dir, model_name):
     with open(csv_path, "w", newline="") as csv_file:
         writer = csv.DictWriter(
             csv_file,
-            fieldnames=["epoch", "train_loss", "val_loss", "val_top1", "val_top5"],
+            fieldnames=["epoch", "train_loss", "val_loss", "val_top1", "val_top5",
+                        "val_macro_f1"],
+            restval="",
             lineterminator="\n",
         )
         writer.writeheader()
@@ -316,21 +323,63 @@ def build_model(name):
     )
 
 
+def macro_f1_from_confusion(confusion):
+    """Macro F1 over classes from a (true x predicted) count matrix.
+
+    Classes with no true and no predicted samples are skipped; a class that
+    appears but is never predicted correctly counts as F1 = 0.
+    """
+    confusion = confusion.double()
+    tp = confusion.diag()
+    denom = confusion.sum(dim=0) + confusion.sum(dim=1)
+    present = denom > 0
+    f1 = 2 * tp / denom.clamp(min=1)
+    return f1[present].mean().item() if present.any() else 0.0
+
+
 @torch.no_grad()
 def evaluate(model, loader, device):
     model.eval()
     top1 = top5 = n = 0
     loss_sum = 0.0
+    confusion = None
     criterion = nn.CrossEntropyLoss(reduction="sum")
     for images, labels in loader:
         images, labels = images.to(device), labels.to(device)
         logits = model(images)
+        if confusion is None:
+            confusion = torch.zeros(logits.size(1), logits.size(1), dtype=torch.long)
         loss_sum += criterion(logits, labels).item()
         top5_idx = logits.topk(5, dim=1).indices
         top1 += (top5_idx[:, 0] == labels).sum().item()
         top5 += (top5_idx == labels.unsqueeze(1)).any(dim=1).sum().item()
+        flat = labels.cpu() * confusion.size(1) + top5_idx[:, 0].cpu()
+        confusion += torch.bincount(flat, minlength=confusion.numel()).view_as(confusion)
         n += labels.size(0)
-    return {"loss": loss_sum / n, "top1": top1 / n, "top5": top5 / n}
+    return {"loss": loss_sum / n, "top1": top1 / n, "top5": top5 / n,
+            "macro_f1": macro_f1_from_confusion(confusion)}
+
+
+def write_per_class_metrics(confusion_counts, class_names, out_dir, artifact_name):
+    """Per-class precision / recall / F1 and the class each one is most often confused with."""
+    path = os.path.join(out_dir, f"{artifact_name}_per_class.csv")
+    n = len(class_names)
+    col_totals = [sum(confusion_counts[t][c] for t in range(n)) for c in range(n)]
+    with open(path, "w", newline="") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(["class_id", "class", "support", "precision", "recall", "f1",
+                         "most_confused_with", "most_confused_count"])
+        for c in range(n):
+            row = confusion_counts[c]
+            tp, support, predicted = row[c], sum(row), col_totals[c]
+            precision = tp / predicted if predicted else 0.0
+            recall = tp / support if support else 0.0
+            f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+            wrong = [(count, k) for k, count in enumerate(row) if k != c]
+            count, k = max(wrong) if wrong else (0, c)
+            writer.writerow([c, class_names[c], support, round(precision, 4),
+                             round(recall, 4), round(f1, 4), class_names[k], count])
+    print(f"Saved per-class precision/recall/F1 to {path}")
 
 
 @torch.no_grad()
@@ -341,6 +390,7 @@ def write_prediction_csv(
     image_root,
     class_names,
     output_path,
+    artifact_name,
 ):
     from torch.utils.data import Subset
 
@@ -369,7 +419,7 @@ def write_prediction_csv(
         )
 
     if len(rows) != len(selected_indices):
-        raise RuntimeError("Prediction count does not match validation samples.")
+        raise RuntimeError("Prediction count does not match the number of samples.")
 
     os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
     with open(output_path, "w", newline="") as csv_file:
@@ -393,7 +443,7 @@ def write_prediction_csv(
             relative_path, dataset_label = dataset.pairs[dataset_index]
             if true_label != dataset_label:
                 raise RuntimeError(
-                    f"Validation label mismatch for {relative_path}."
+                    f"Label mismatch for {relative_path}."
                 )
             writer.writerow(
                 [
@@ -408,12 +458,9 @@ def write_prediction_csv(
             )
             confusion_counts[true_label][predicted_label] += 1
 
-    write_confusion_matrix_artifacts(
-        confusion_counts,
-        class_names,
-        os.path.dirname(output_path) or ".",
-        Path(output_path).name.removesuffix("_validation_predictions.csv"),
-    )
+    out_dir = os.path.dirname(output_path) or "."
+    write_confusion_matrix_artifacts(confusion_counts, class_names, out_dir, artifact_name)
+    write_per_class_metrics(confusion_counts, class_names, out_dir, artifact_name)
 
 
 def main():
@@ -442,6 +489,12 @@ def main():
                         "training-derived validation split.")
     p.add_argument("--skip_test", action="store_true",
                    help="Do not evaluate the official validation split as a test set.")
+    p.add_argument("--eval_only", action="store_true",
+                   help="Skip training: load the saved checkpoint in --out_dir, re-run the "
+                        "final validation/test evaluation, and update the results JSON. "
+                        "Reuses the seed and split settings saved in that JSON.")
+    p.add_argument("--checkpoint", default=None,
+                   help="Checkpoint for --eval_only. Default: <out_dir>/<model>_best.pt")
     args = p.parse_args()
     if args.epochs < 1:
         p.error("--epochs must be at least 1")
@@ -459,6 +512,20 @@ def main():
         p.error("--train_subset must be non-negative")
     if args.val_subset < 0:
         p.error("--val_subset must be non-negative")
+
+    previous = None
+    if args.eval_only:
+        previous_path = os.path.join(args.out_dir, f"{args.model}_results.json")
+        if os.path.isfile(previous_path):
+            with open(previous_path) as f:
+                previous = json.load(f)
+            # The validation split depends on these, so reuse the values the run was trained with.
+            for key in ("seed", "val_fraction", "val_subset"):
+                if key in previous["args"] and previous["args"][key] != getattr(args, key):
+                    print(f"--eval_only: using {key}={previous['args'][key]} from {previous_path}")
+                    setattr(args, key, previous["args"][key])
+        else:
+            print(f"--eval_only: no {previous_path} found; using the command-line settings")
 
     torch.manual_seed(args.seed)
     device = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
@@ -499,11 +566,13 @@ def main():
     criterion = nn.CrossEntropyLoss()
 
     os.makedirs(args.out_dir, exist_ok=True)
-    ckpt_path = os.path.join(args.out_dir, f"{args.model}_best.pt")
+    ckpt_path = args.checkpoint or os.path.join(args.out_dir, f"{args.model}_best.pt")
     history, best_val_top1, best_val_metrics = [], -1.0, None
     start = time.time()
+    if args.eval_only and not os.path.isfile(ckpt_path):
+        raise SystemExit(f"--eval_only: checkpoint not found: {ckpt_path}")
 
-    for epoch in range(1, args.epochs + 1):
+    for epoch in range(1, 1 if args.eval_only else args.epochs + 1):
         model.train()
         running, seen = 0.0, 0
         progress_interval = max(1, len(train_loader) // 5)
@@ -523,10 +592,12 @@ def main():
 
         val = evaluate(model, val_loader, device)
         row = {"epoch": epoch, "train_loss": running / seen,
-               "val_loss": val["loss"], "val_top1": val["top1"], "val_top5": val["top5"]}
+               "val_loss": val["loss"], "val_top1": val["top1"], "val_top5": val["top5"],
+               "val_macro_f1": val["macro_f1"]}
         history.append(row)
         print(f"epoch {epoch:2d} | train loss {row['train_loss']:.3f} | "
-              f"val loss {val['loss']:.3f} | val top-1 {val['top1']:.3f} | val top-5 {val['top5']:.3f}")
+              f"val loss {val['loss']:.3f} | val top-1 {val['top1']:.3f} | val top-5 {val['top5']:.3f} | "
+              f"val macro-F1 {val['macro_f1']:.3f}")
 
         if val["top1"] > best_val_top1:
             best_val_top1 = val["top1"]
@@ -537,7 +608,12 @@ def main():
 
     # Final test evaluation: once, with the checkpoint chosen on validation only.
     model.load_state_dict(torch.load(ckpt_path, map_location=device))
-    val_final = best_val_metrics
+    if args.eval_only:
+        val_final = evaluate(model, val_loader, device)
+        history = previous["history"] if previous else []
+        train_minutes = previous.get("train_minutes") if previous else None
+    else:
+        val_final = best_val_metrics
     image_root = args.image_root
     if image_root is None:
         images_dir = os.path.join(args.data_root, "images")
@@ -555,22 +631,34 @@ def main():
         image_root,
         class_names,
         predictions_path,
+        args.model,
     )
     print(f"Saved per-image validation predictions to {predictions_path}")
 
     test_final = None if args.skip_test else evaluate(model, test_loader, device)
+    if test_final is not None:
+        test_predictions_path = os.path.join(args.out_dir, f"{args.model}_test_predictions.csv")
+        write_prediction_csv(model, test_loader, device, image_root, class_names,
+                             test_predictions_path, f"{args.model}_test")
+        print(f"Saved per-image test predictions to {test_predictions_path}")
     test_summary = (
         " | Official-val test evaluation skipped"
         if test_final is None
-        else f" | TEST top-1 {test_final['top1']:.3f} top-5 {test_final['top5']:.3f}"
+        else (f" | TEST top-1 {test_final['top1']:.3f} top-5 {test_final['top5']:.3f}"
+              f" macro-F1 {test_final['macro_f1']:.3f}")
     )
     print(f"\nBest-val checkpoint | val top-1 {val_final['top1']:.3f} top-5 {val_final['top5']:.3f}"
-          f"{test_summary}")
+          f" macro-F1 {val_final['macro_f1']:.3f}{test_summary}")
 
-    write_metrics_artifacts(history, args.out_dir, args.model)
+    if not args.eval_only:
+        write_metrics_artifacts(history, args.out_dir, args.model)
+
+    saved_args = dict(previous["args"]) if previous else vars(args)
+    if args.eval_only:
+        saved_args["eval_only_rerun"] = True
 
     with open(os.path.join(args.out_dir, f"{args.model}_results.json"), "w") as f:
-        json.dump({"args": vars(args), "device": device, "params": n_params,
+        json.dump({"args": saved_args, "device": device, "params": n_params,
                    "train_minutes": train_minutes, "val": val_final, "test": test_final,
                    "history": history}, f, indent=2)
 
