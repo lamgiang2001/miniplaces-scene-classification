@@ -8,8 +8,11 @@ Input : batch of images, shape (N, 3, 128, 128)
 Output: logits, shape (N, 100)
 """
 
-import torch.nn as nn
 import json
+import os
+import sys
+
+import torch.nn as nn
 
 IMG_SIZE = 128
 NUM_CLASSES = 100
@@ -30,12 +33,22 @@ def build_model():
     """Entry point used by train.py (--model logreg)."""
     return LogisticRegression()
 
-def plot_history(path="results/logreg_results.json", tag="logreg"):
+
+def plot_history(run_dir="results", tag="logreg"):
+    """Save loss and accuracy PNGs next to <run_dir>/<tag>_results.json."""
+    import matplotlib
+    matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    h = json.load(open(path))["history"]
+
+    with open(os.path.join(run_dir, f"{tag}_results.json")) as f:
+        h = json.load(f)["history"]
     e = [r["epoch"] for r in h]
-    plots = [("loss", "Cross-entropy loss", [("Train", "train_loss", 1), ("Validation", "val_loss", 1)]),
-             ("accuracy", "Validation accuracy (%)", [("Top-1", "val_top1", 100), ("Top-5", "val_top5", 100)])]
+    plots = [
+        ("loss", "Cross-entropy loss",
+         [("Train", "train_loss", 1), ("Validation", "val_loss", 1)]),
+        ("accuracy", "Validation accuracy (%)",
+         [("Top-1", "val_top1", 100), ("Top-5", "val_top5", 100)]),
+    ]
     for name, ylabel, series in plots:
         fig, ax = plt.subplots(figsize=(3.4, 2.6))
         for label, key, k in series:
@@ -44,7 +57,11 @@ def plot_history(path="results/logreg_results.json", tag="logreg"):
         ax.grid(alpha=0.3)
         ax.legend()
         fig.tight_layout()
-        fig.savefig(f"{tag}_{name}.png", dpi=300)
+        out = os.path.join(run_dir, f"{tag}_{name}.png")
+        fig.savefig(out, dpi=300)
+        plt.close(fig)
+        print(f"Saved {out}")
+
 
 if __name__ == "__main__":
-    plot_history()
+    plot_history(sys.argv[1] if len(sys.argv) > 1 else "results")
