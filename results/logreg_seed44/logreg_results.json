@@ -13,7 +13,8 @@
     "out_dir": "results/logreg_seed44",
     "train_subset": 0,
     "val_subset": 0,
-    "skip_test": false
+    "skip_test": false,
+    "eval_only_rerun": true
   },
   "device": "cpu",
   "params": 4915300,
@@ -21,12 +22,14 @@
   "val": {
     "loss": 4.18356406173706,
     "top1": 0.0956,
-    "top5": 0.255
+    "top5": 0.255,
+    "macro_f1": 0.08077284292207143
   },
   "test": {
     "loss": 4.154941885375977,
     "top1": 0.0954,
-    "top5": 0.2582
+    "top5": 0.2582,
+    "macro_f1": 0.08085653577204269
   },
   "history": [
     {
