@@ -13,7 +13,8 @@
     "out_dir": "results/dropout_lr1e-4_15ep",
     "train_subset": 0,
     "val_subset": 0,
-    "skip_test": false
+    "skip_test": false,
+    "eval_only_rerun": true
   },
   "device": "mps",
   "params": 25217636,
@@ -21,12 +22,14 @@
   "val": {
     "loss": 3.9138679580688476,
     "top1": 0.1173,
-    "top5": 0.3156
+    "top5": 0.3156,
+    "macro_f1": 0.09983368816915208
   },
   "test": {
     "loss": 3.9009045578002928,
     "top1": 0.1191,
-    "top5": 0.3213
+    "top5": 0.3213,
+    "macro_f1": 0.10251451358865733
   },
   "history": [
     {

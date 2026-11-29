@@ -1,22 +1,18 @@
 """
 Plot MLP training results (15 epochs)
 
-Makes 4 different figures: 
+Makes 4 different figures:
   1. Validation accuracy (top-1 and top-5) per epoch
   2. Loss (training and validation) per epoch
   3. Learning rate comparison: Validation loss and validation top-1 accuracy per epoch, comparing 0.001 and 0.0001 learning rates
-  4. Qualitative analysis: 4 correct and 4 wrong predictions on random test images
+  4. Best and worst 5 classes on the test set (top-1 accuracy per class)
 
 """
 
+import csv
 import json
 import os
 import matplotlib.pyplot as plt
-import numpy as np
-import torch
-from PIL import Image
-from data_pipeline import MiniPlacesDataset, build_transforms, read_label_file
-from train import build_model
 
 with open("results/lr1e-4/mlp_baseline_results.json") as f:
     results = json.load(f)
@@ -74,66 +70,37 @@ fig.tight_layout()
 fig.savefig("figures/lr_comparison.png", dpi=200)
 plt.close(fig)
 
-# Plot 4: Qualtitative analysis showing 4 correct predictions and 4 incorrect predictions on random test images 
+# Plot 4: Best and worst 5 classes on the test set
+# Per-class accuracy comes from the file train.py saved for the trained model (no retraining).
+with open("results/lr1e-4/mlp_baseline_test_per_class.csv") as f:
+    per_class = list(csv.DictReader(f))
+
+# Full class names (e.g. "swimming_pool/outdoor"), since several classes end in "outdoor"
 data_root = results["args"]["data_root"]
-image_root = results["args"]["image_root"]
-checkpoint = "results/lr1e-4/mlp_baseline_best.pt"
-if os.path.isfile(checkpoint) and os.path.isdir(image_root):
+full_names = {}
+with open(os.path.join(data_root, "data", "categories.txt")) as f:
+    for line in f:
+        path, idx = line.strip().rsplit(" ", 1)
+        full_names[int(idx)] = path.lstrip("/").split("/", 1)[-1]
 
-    # Get class names
-    class_names = {}
-    with open(os.path.join(data_root, "data", "categories.txt")) as f:
-        for line in f:
-            path, idx = line.strip().rsplit(" ", 1)
-            class_names[int(idx)] = path.lstrip("/").split("/", 1)[-1]
+# Sort by accuracy (recall = fraction of that class's test images predicted correctly)
+ranked = sorted(per_class, key=lambda row: float(row["recall"]), reverse=True)
+best, worst = ranked[:5], ranked[-5:]
+shown = best + worst
+names = [full_names[int(row["class_id"])] for row in shown]
+accuracy = [100 * float(row["recall"]) for row in shown]
+colors = ["tab:blue"] * 5 + ["tab:orange"] * 5
 
-    # Test dataset
-    _, eval_transform = build_transforms()
-    test_pairs = read_label_file(os.path.join(data_root, "data", "val.txt"))
-    test_set = MiniPlacesDataset(image_root, test_pairs, transform=eval_transform)
-
-    # Select 1,000 random test images
-    sample = np.random.default_rng(42).permutation(len(test_set))[:1000]
-    images = torch.stack([test_set[i][0] for i in sample])
-    labels = np.array([test_set[i][1] for i in sample])
-
-    # Load trained model
-    device = "mps" if torch.backends.mps.is_available() else "cpu"
-    model = build_model("mlp_baseline").to(device)
-    model.load_state_dict(torch.load(checkpoint, map_location=device))
-    model.eval()
-
-    # Make predictions
-    with torch.no_grad():
-        probs = model(images.to(device)).softmax(dim=1).cpu().numpy()
-
-    preds = probs.argmax(axis=1)
-    conf = probs.max(axis=1)
-
-    # Find and display 4 correct and 4 incorrect predictions
-    correct = np.where(preds == labels)[0][:4]
-    wrong = np.where(preds != labels)[0][:4]
-
-    fig, axes = plt.subplots(2, 4, figsize=(10, 6))
-
-    for ax, k in zip(axes.flat, np.concatenate([correct, wrong])):
-        path, label = test_pairs[sample[k]]
-        image = Image.open(os.path.join(image_root, path)).convert("RGB")
-
-        ax.imshow(image)
-        ax.set_title(
-            f"True: {class_names[label]}\nPred: {class_names[preds[k]]} ({conf[k]:.2f})",
-            fontsize=9
-        )
-        ax.axis("off")
-
-    axes[0, 0].set_ylabel("Correct Predictions", fontsize=11)
-    axes[1, 0].set_ylabel("Incorrect Predictions", fontsize=11)
-
-    fig.suptitle("MLP baseline: Example Successes and Failures")
-    fig.tight_layout()
-    fig.savefig("figures/mlp_qualitative.png", dpi=200)
-    plt.close(fig)
-
-else:
-    print("Images not found")
+plt.figure(figsize=(7, 4.5))
+plt.barh(names[::-1], accuracy[::-1], color=colors[::-1])  # reversed so the best class is on top
+for i, value in enumerate(accuracy[::-1]):
+    plt.text(value + 0.5, i, f"{value:.0f}%", va="center")
+plt.xlabel("Test top-1 accuracy (%)")
+plt.title("MLP Baseline: Best and Worst 5 Classes")
+plt.legend(handles=[plt.Rectangle((0, 0), 1, 1, color="tab:blue"),
+                    plt.Rectangle((0, 0), 1, 1, color="tab:orange")],
+           labels=["Best 5", "Worst 5"], loc="center right")
+plt.grid(axis="x", alpha=0.3)
+plt.tight_layout()
+plt.savefig("figures/mlp_best_worst_classes.png", dpi=200)
+plt.close()
