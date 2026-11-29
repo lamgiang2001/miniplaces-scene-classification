@@ -1,0 +1,101 @@
+{
+  "args": {
+    "data_root": "C:\\Users\\lamgi\\OneDrive\\Desktop\\TCU\\TCU Fall 26\\Deep Learning\\miniplaces",
+    "image_root": null,
+    "model": "logreg",
+    "epochs": 10,
+    "batch_size": 128,
+    "val_fraction": 0.1,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "num_workers": 4,
+    "seed": 42,
+    "out_dir": "results",
+    "train_subset": 0
+  },
+  "device": "cpu",
+  "params": 4915300,
+  "train_minutes": 28.781384321053824,
+  "val": {
+    "loss": 32.342990844726565,
+    "top1": 0.0433,
+    "top5": 0.1474
+  },
+  "test": {
+    "loss": 32.142125622558595,
+    "top1": 0.0405,
+    "top5": 0.1446
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 26.537934812079534,
+      "val_loss": 28.881326025390624,
+      "val_top1": 0.0416,
+      "val_top5": 0.1422
+    },
+    {
+      "epoch": 2,
+      "train_loss": 26.11697896762424,
+      "val_loss": 30.245010974121094,
+      "val_top1": 0.037,
+      "val_top5": 0.1317
+    },
+    {
+      "epoch": 3,
+      "train_loss": 25.886384921942817,
+      "val_loss": 30.371632678222657,
+      "val_top1": 0.0415,
+      "val_top5": 0.1388
+    },
+    {
+      "epoch": 4,
+      "train_loss": 25.268001607937283,
+      "val_loss": 31.75702637939453,
+      "val_top1": 0.0428,
+      "val_top5": 0.1356
+    },
+    {
+      "epoch": 5,
+      "train_loss": 25.075830349731444,
+      "val_loss": 31.1169624420166,
+      "val_top1": 0.0381,
+      "val_top5": 0.1364
+    },
+    {
+      "epoch": 6,
+      "train_loss": 24.836661525472007,
+      "val_loss": 32.342990844726565,
+      "val_top1": 0.0433,
+      "val_top5": 0.1474
+    },
+    {
+      "epoch": 7,
+      "train_loss": 24.742320650906034,
+      "val_loss": 32.80268761291504,
+      "val_top1": 0.0413,
+      "val_top5": 0.1425
+    },
+    {
+      "epoch": 8,
+      "train_loss": 24.48737031385634,
+      "val_loss": 34.1734893371582,
+      "val_top1": 0.043,
+      "val_top5": 0.1451
+    },
+    {
+      "epoch": 9,
+      "train_loss": 23.87748821343316,
+      "val_loss": 36.250334283447266,
+      "val_top1": 0.042,
+      "val_top5": 0.1404
+    },
+    {
+      "epoch": 10,
+      "train_loss": 23.955882321166992,
+      "val_loss": 35.414481970214844,
+      "val_top1": 0.0388,
+      "val_top5": 0.1343
+    }
+  ]
+}
