@@ -13,7 +13,8 @@
     "out_dir": "results",
     "train_subset": 5000,
     "val_subset": 2000,
-    "skip_test": true
+    "skip_test": true,
+    "eval_only_rerun": true
   },
   "device": "mps",
   "params": 926212,
@@ -21,7 +22,8 @@
   "val": {
     "loss": 4.116362472534179,
     "top1": 0.0665,
-    "top5": 0.2295
+    "top5": 0.2295,
+    "macro_f1": 0.041829606035166195
   },
   "test": null,
   "history": [
