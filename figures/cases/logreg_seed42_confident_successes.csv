@@ -1,0 +1,9 @@
+image_path,true_class,predicted_class,correct,confidence_percent
+C:\Users\lamgi\OneDrive\Desktop\TCU\TCU Fall 26\Deep Learning\miniplaces\images\val/00006669.jpg,swimming_pool/outdoor,swimming_pool/outdoor,True,99.22
+C:\Users\lamgi\OneDrive\Desktop\TCU\TCU Fall 26\Deep Learning\miniplaces\images\val/00005491.jpg,swimming_pool/outdoor,swimming_pool/outdoor,True,95.77
+C:\Users\lamgi\OneDrive\Desktop\TCU\TCU Fall 26\Deep Learning\miniplaces\images\val/00008324.jpg,bamboo_forest,bamboo_forest,True,94.67
+C:\Users\lamgi\OneDrive\Desktop\TCU\TCU Fall 26\Deep Learning\miniplaces\images\val/00009561.jpg,swimming_pool/outdoor,swimming_pool/outdoor,True,93.41
+C:\Users\lamgi\OneDrive\Desktop\TCU\TCU Fall 26\Deep Learning\miniplaces\images\val/00002170.jpg,swimming_pool/outdoor,swimming_pool/outdoor,True,92.76
+C:\Users\lamgi\OneDrive\Desktop\TCU\TCU Fall 26\Deep Learning\miniplaces\images\val/00007350.jpg,aquarium,aquarium,True,92.40
+C:\Users\lamgi\OneDrive\Desktop\TCU\TCU Fall 26\Deep Learning\miniplaces\images\val/00009531.jpg,aquarium,aquarium,True,92.01
+C:\Users\lamgi\OneDrive\Desktop\TCU\TCU Fall 26\Deep Learning\miniplaces\images\val/00007400.jpg,swimming_pool/outdoor,swimming_pool/outdoor,True,88.26

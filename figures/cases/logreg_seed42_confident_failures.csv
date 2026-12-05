@@ -1,0 +1,9 @@
+image_path,true_class,predicted_class,correct,confidence_percent
+C:\Users\lamgi\OneDrive\Desktop\TCU\TCU Fall 26\Deep Learning\miniplaces\images\val/00006048.jpg,bus_interior,stage/indoor,False,98.40
+C:\Users\lamgi\OneDrive\Desktop\TCU\TCU Fall 26\Deep Learning\miniplaces\images\val/00009994.jpg,volcano,bakery/shop,False,88.90
+C:\Users\lamgi\OneDrive\Desktop\TCU\TCU Fall 26\Deep Learning\miniplaces\images\val/00007859.jpg,martial_arts_gym,fire_station,False,88.26
+C:\Users\lamgi\OneDrive\Desktop\TCU\TCU Fall 26\Deep Learning\miniplaces\images\val/00005189.jpg,swimming_pool/outdoor,aquarium,False,87.02
+C:\Users\lamgi\OneDrive\Desktop\TCU\TCU Fall 26\Deep Learning\miniplaces\images\val/00001724.jpg,lobby,track/outdoor,False,85.34
+C:\Users\lamgi\OneDrive\Desktop\TCU\TCU Fall 26\Deep Learning\miniplaces\images\val/00001779.jpg,fire_station,phone_booth,False,84.63
+C:\Users\lamgi\OneDrive\Desktop\TCU\TCU Fall 26\Deep Learning\miniplaces\images\val/00005052.jpg,banquet_hall,swimming_pool/outdoor,False,84.46
+C:\Users\lamgi\OneDrive\Desktop\TCU\TCU Fall 26\Deep Learning\miniplaces\images\val/00003447.jpg,playground,swimming_pool/outdoor,False,82.79
