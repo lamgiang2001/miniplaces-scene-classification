@@ -1,11 +1,11 @@
 """
-Plot MLP training results (15 epochs)
+Plot MLP training results (for 15 epochs)
 
-Makes 4 different figures:
+Makes 4 different figures: 
   1. Validation accuracy (top-1 and top-5) per epoch
   2. Loss (training and validation) per epoch
   3. Learning rate comparison: Validation loss and validation top-1 accuracy per epoch, comparing 0.001 and 0.0001 learning rates
-  4. Best and worst 5 classes on the test set (top-1 accuracy per class)
+  4. Qualitative analysis: Display the best and worst 5 predicted classes each 
 
 """
 
@@ -13,6 +13,11 @@ import csv
 import json
 import os
 import matplotlib.pyplot as plt
+import numpy as np
+import torch
+from PIL import Image
+from data_pipeline import MiniPlacesDataset, build_transforms, read_label_file
+from train import build_model
 
 with open("results/lr1e-4/mlp_baseline_results.json") as f:
     results = json.load(f)
@@ -65,17 +70,17 @@ for ax, ylabel, title in ((ax_loss, "Validation loss", "Validation loss per epoc
     ax.set_title(title)
     ax.legend()
     ax.grid(alpha=0.3)
-fig.suptitle("MLP baseline: Learning Rate Comparison")
+fig.suptitle("MLP Baseline: Learning Rate Comparison")
 fig.tight_layout()
 fig.savefig("figures/lr_comparison.png", dpi=200)
 plt.close(fig)
 
-# Plot 4: Best and worst 5 classes on the test set
-# Per-class accuracy comes from the file train.py saved for the trained model (no retraining).
+
+# Plot 4: Qualtitative analysis: Display the best and worst 5 predicted classes each 
 with open("results/lr1e-4/mlp_baseline_test_per_class.csv") as f:
     per_class = list(csv.DictReader(f))
 
-# Full class names (e.g. "swimming_pool/outdoor"), since several classes end in "outdoor"
+# Full class names 
 data_root = results["args"]["data_root"]
 full_names = {}
 with open(os.path.join(data_root, "data", "categories.txt")) as f:
@@ -83,7 +88,7 @@ with open(os.path.join(data_root, "data", "categories.txt")) as f:
         path, idx = line.strip().rsplit(" ", 1)
         full_names[int(idx)] = path.lstrip("/").split("/", 1)[-1]
 
-# Sort by accuracy (recall = fraction of that class's test images predicted correctly)
+# Sort by accuracy 
 ranked = sorted(per_class, key=lambda row: float(row["recall"]), reverse=True)
 best, worst = ranked[:5], ranked[-5:]
 shown = best + worst
