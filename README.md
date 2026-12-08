@@ -76,19 +76,31 @@ Results (metrics, predictions, and confusion matrices) are saved to `--out_dir` 
 
 To evaluate a saved checkpoint without retraining, add `--eval_only` and specify the corresponding output directory.
 
-### Compare learning-rate runs 
+## Compare learning-rate runs
 
-After training the same model at two learning rates, compare their per-epoch validation curves with the standard-library-only plotting script:
+After training the **same model** at two learning rates, compare their per-epoch
+validation curves with the standard-library-only plotting script. It works for any
+of the three models (logistic regression, MLP, or CNN). You choose the two rates
+and label them yourself.
 
 ```bash
-python plot_lr_comparison.py \
-  results/cnn_full/cnn_metrics.csv \
-  results/cnn_lr_1e-4/cnn_metrics.csv \
-  --labels "lr = 1e-3" "lr = 1e-4" \
-  --output-dir results/cnn_lr_comparison
+python plot_lr_comparison.py <same arguments as before>
+# replace the two metrics CSV paths and the two labels with your own runs
 ```
 
-Each input CSV must contain `epoch`, `val_loss`, `val_top1`, `val_top5`, and `val_macro_f1` columns with matching epoch numbers. The script writes separate validation-loss, top-1 accuracy, top-5 accuracy, and macro-F1 SVGs to the output directory. Accuracy and macro-F1 values are converted from fractions to percentages for the charts. No plotting packages need to be installed.
+Example inputs for the MLP: `results/lr1e-3/mlp_baseline_metrics.csv` and
+`results/lr1e-4/mlp_baseline_metrics.csv`.
+
+**Input requirements**
+- Each CSV needs `epoch`, `val_loss`, `val_top1`, `val_top5`, and `val_macro_f1` columns.
+- Both runs must have matching epoch numbers.
+- The two runs should differ only in learning rate (same model, seed, data split,
+  and epochs) so the comparison is fair.
+
+**Output:** four SVGs in the output directory (validation loss, top-1, top-5, and
+macro-F1). Accuracy and macro-F1 are converted from fractions to percentages. No
+plotting packages are needed.
+
 
 ## Models
 
