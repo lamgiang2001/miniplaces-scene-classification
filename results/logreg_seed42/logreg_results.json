@@ -1,0 +1,141 @@
+{
+  "args": {
+    "data_root": "C:\\Users\\lamgi\\OneDrive\\Desktop\\TCU\\TCU Fall 26\\Deep Learning\\miniplaces",
+    "image_root": null,
+    "model": "logreg",
+    "epochs": 15,
+    "batch_size": 128,
+    "val_fraction": 0.1,
+    "lr": 1e-05,
+    "weight_decay": 0.0001,
+    "num_workers": 4,
+    "seed": 42,
+    "out_dir": "results/logreg_seed42",
+    "train_subset": 0,
+    "val_subset": 0,
+    "skip_test": false,
+    "eval_only_rerun": true
+  },
+  "device": "cpu",
+  "params": 4915300,
+  "train_minutes": 34.61816153526306,
+  "val": {
+    "loss": 4.180290625,
+    "top1": 0.0965,
+    "top5": 0.2589,
+    "macro_f1": 0.07771548869224272
+  },
+  "test": {
+    "loss": 4.142608339691162,
+    "top1": 0.0979,
+    "top5": 0.2617,
+    "macro_f1": 0.07852686607793012
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 4.248539248318142,
+      "val_loss": 4.179131042480469,
+      "val_top1": 0.0825,
+      "val_top5": 0.2421
+    },
+    {
+      "epoch": 2,
+      "train_loss": 4.089505767991808,
+      "val_loss": 4.166687981414795,
+      "val_top1": 0.0885,
+      "val_top5": 0.2477
+    },
+    {
+      "epoch": 3,
+      "train_loss": 4.027131102667915,
+      "val_loss": 4.16150233001709,
+      "val_top1": 0.092,
+      "val_top5": 0.2554
+    },
+    {
+      "epoch": 4,
+      "train_loss": 3.9757556927998863,
+      "val_loss": 4.159032861328125,
+      "val_top1": 0.0907,
+      "val_top5": 0.2499
+    },
+    {
+      "epoch": 5,
+      "train_loss": 3.9376148702833387,
+      "val_loss": 4.173945645904541,
+      "val_top1": 0.0912,
+      "val_top5": 0.254
+    },
+    {
+      "epoch": 6,
+      "train_loss": 3.8951615728590223,
+      "val_loss": 4.178177323150635,
+      "val_top1": 0.0904,
+      "val_top5": 0.247
+    },
+    {
+      "epoch": 7,
+      "train_loss": 3.862287294769287,
+      "val_loss": 4.180290625,
+      "val_top1": 0.0965,
+      "val_top5": 0.2589
+    },
+    {
+      "epoch": 8,
+      "train_loss": 3.8325891277313233,
+      "val_loss": 4.184279933166504,
+      "val_top1": 0.0924,
+      "val_top5": 0.2572
+    },
+    {
+      "epoch": 9,
+      "train_loss": 3.8035624498579237,
+      "val_loss": 4.1900583930969235,
+      "val_top1": 0.0887,
+      "val_top5": 0.2537
+    },
+    {
+      "epoch": 10,
+      "train_loss": 3.774766995747884,
+      "val_loss": 4.189467552947998,
+      "val_top1": 0.0946,
+      "val_top5": 0.2541
+    },
+    {
+      "epoch": 11,
+      "train_loss": 3.7465364994472927,
+      "val_loss": 4.199354486083984,
+      "val_top1": 0.0912,
+      "val_top5": 0.2538
+    },
+    {
+      "epoch": 12,
+      "train_loss": 3.7252138046688503,
+      "val_loss": 4.206455173492432,
+      "val_top1": 0.0911,
+      "val_top5": 0.2514
+    },
+    {
+      "epoch": 13,
+      "train_loss": 3.7003030239105223,
+      "val_loss": 4.215179093170166,
+      "val_top1": 0.0912,
+      "val_top5": 0.2504
+    },
+    {
+      "epoch": 14,
+      "train_loss": 3.6797335746765136,
+      "val_loss": 4.2302227912902834,
+      "val_top1": 0.0917,
+      "val_top5": 0.2468
+    },
+    {
+      "epoch": 15,
+      "train_loss": 3.656502538892958,
+      "val_loss": 4.219061217498779,
+      "val_top1": 0.0923,
+      "val_top5": 0.2482
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+true_class,predicted_class,count,percent_of_true_class
+rainforest,bamboo_forest,31,31.0
+ice_skating_rink/outdoor,ski_slope,27,27.0
+botanical_garden,bamboo_forest,25,25.0
+auditorium,stage/indoor,24,24.0
+swamp,bamboo_forest,22,22.0
+bar,stage/indoor,21,21.0
+bar,auditorium,19,19.0
+abbey,church/outdoor,17,17.0
+bathroom,shower,17,17.0
+corridor,stage/indoor,17,17.0
