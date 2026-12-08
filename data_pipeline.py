@@ -120,16 +120,22 @@ class MiniPlacesDataset(Dataset):
 class ImageTransform:
     def __init__(self, *, augment=False):
         self.augment = augment
-        self.mean = torch.tensor([0.485, 0.456, 0.406]).view(3, 1, 1)
-        self.std = torch.tensor([0.229, 0.224, 0.225]).view(3, 1, 1)
+        self.mean = np.asarray(
+            [0.485, 0.456, 0.406], dtype=np.float32
+        ).reshape(1, 1, 3)
+        self.std = np.asarray(
+            [0.229, 0.224, 0.225], dtype=np.float32
+        ).reshape(1, 1, 3)
 
     def __call__(self, image):
         image = image.resize((128, 128), Image.Resampling.BILINEAR)
         if self.augment and random.random() < 0.5:
             image = image.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-        pixels = np.asarray(image, dtype=np.float32).copy() / 255.0
-        tensor = torch.from_numpy(pixels.transpose(2, 0, 1))
-        return (tensor - self.mean) / self.std
+        pixels = np.asarray(image, dtype=np.float32).copy()
+        pixels /= 255.0
+        pixels -= self.mean
+        pixels /= self.std
+        return torch.from_numpy(np.ascontiguousarray(pixels.transpose(2, 0, 1)))
 
 
 def build_transforms():

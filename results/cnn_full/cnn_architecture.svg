@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="470" viewBox="0 0 1800 470" role="img" aria-labelledby="title description">
+  <title id="title">MiniPlaces CNN Architecture</title>
+  <desc id="description">A four-block convolutional neural network that maps 128 by 128 RGB images to 100 scene-class logits.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .title { font-size: 30px; font-weight: 700; }
+      .subtitle { font-size: 16px; fill: #475569; }
+      .box { stroke-width: 2; rx: 14; }
+      .heading { font-size: 17px; font-weight: 700; }
+      .body { font-size: 15px; }
+      .shape { font-size: 13px; font-weight: 700; fill: #334155; }
+      .arrow { stroke: #475569; stroke-width: 3; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1800" height="470" fill="#ffffff"/>
+  <text x="40" y="52" class="title">MiniPlaces CNN Architecture</text>
+  <text x="40" y="82" class="subtitle">128 x 128 RGB input | 100 scene classes | 926,212 trainable parameters</text>
+  <text x="40" y="108" class="subtitle">Tensor shapes shown as height x width x channels (batch dimension omitted)</text>
+
+  <rect x="40" y="155" width="150" height="200" class="box" fill="#dbeafe" stroke="#60a5fa"/>
+  <text x="115" y="194" text-anchor="middle" class="heading">Input</text>
+  <text x="115" y="232" text-anchor="middle" class="body">RGB image</text>
+  <text x="115" y="260" text-anchor="middle" class="body">128 x 128 x 3</text>
+
+  <rect x="220" y="155" width="170" height="200" class="box" fill="#e0f2fe" stroke="#38bdf8"/>
+  <text x="305" y="190" text-anchor="middle" class="heading">Block 1</text>
+  <text x="305" y="225" text-anchor="middle" class="body">Conv 3 x 3, 32</text>
+  <text x="305" y="250" text-anchor="middle" class="body">BatchNorm + ReLU</text>
+  <text x="305" y="275" text-anchor="middle" class="body">MaxPool 2 x 2</text>
+  <text x="305" y="322" text-anchor="middle" class="shape">64 x 64 x 32</text>
+
+  <rect x="420" y="155" width="170" height="200" class="box" fill="#e0f2fe" stroke="#38bdf8"/>
+  <text x="505" y="190" text-anchor="middle" class="heading">Block 2</text>
+  <text x="505" y="225" text-anchor="middle" class="body">Conv 3 x 3, 64</text>
+  <text x="505" y="250" text-anchor="middle" class="body">BatchNorm + ReLU</text>
+  <text x="505" y="275" text-anchor="middle" class="body">MaxPool 2 x 2</text>
+  <text x="505" y="322" text-anchor="middle" class="shape">32 x 32 x 64</text>
+
+  <rect x="620" y="155" width="170" height="200" class="box" fill="#e0f2fe" stroke="#38bdf8"/>
+  <text x="705" y="190" text-anchor="middle" class="heading">Block 3</text>
+  <text x="705" y="225" text-anchor="middle" class="body">Conv 3 x 3, 128</text>
+  <text x="705" y="250" text-anchor="middle" class="body">BatchNorm + ReLU</text>
+  <text x="705" y="275" text-anchor="middle" class="body">MaxPool 2 x 2</text>
+  <text x="705" y="322" text-anchor="middle" class="shape">16 x 16 x 128</text>
+
+  <rect x="820" y="155" width="170" height="200" class="box" fill="#e0f2fe" stroke="#38bdf8"/>
+  <text x="905" y="190" text-anchor="middle" class="heading">Block 4</text>
+  <text x="905" y="225" text-anchor="middle" class="body">Conv 3 x 3, 256</text>
+  <text x="905" y="250" text-anchor="middle" class="body">BatchNorm + ReLU</text>
+  <text x="905" y="275" text-anchor="middle" class="body">MaxPool 2 x 2</text>
+  <text x="905" y="322" text-anchor="middle" class="shape">8 x 8 x 256</text>
+
+  <rect x="1020" y="155" width="150" height="200" class="box" fill="#ede9fe" stroke="#a78bfa"/>
+  <text x="1095" y="190" text-anchor="middle" class="heading">Adaptive</text>
+  <text x="1095" y="215" text-anchor="middle" class="heading">AvgPool</text>
+  <text x="1095" y="260" text-anchor="middle" class="body">Output: 4 x 4</text>
+  <text x="1095" y="322" text-anchor="middle" class="shape">4 x 4 x 256</text>
+
+  <rect x="1200" y="155" width="120" height="200" class="box" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="1260" y="205" text-anchor="middle" class="heading">Flatten</text>
+  <text x="1260" y="250" text-anchor="middle" class="body">4,096</text>
+  <text x="1260" y="275" text-anchor="middle" class="body">features</text>
+
+  <rect x="1370" y="155" width="180" height="200" class="box" fill="#dcfce7" stroke="#4ade80"/>
+  <text x="1460" y="190" text-anchor="middle" class="heading">Classifier</text>
+  <text x="1460" y="225" text-anchor="middle" class="body">Linear: 4096 to 128</text>
+  <text x="1460" y="250" text-anchor="middle" class="body">ReLU + Dropout 0.3</text>
+  <text x="1460" y="285" text-anchor="middle" class="body">Linear: 128 to 100</text>
+
+  <rect x="1580" y="155" width="180" height="200" class="box" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="1670" y="205" text-anchor="middle" class="heading">Output</text>
+  <text x="1670" y="250" text-anchor="middle" class="body">100 scene-class</text>
+  <text x="1670" y="275" text-anchor="middle" class="body">logits</text>
+
+  <line x1="194" y1="255" x2="214" y2="255" class="arrow"/>
+  <line x1="394" y1="255" x2="414" y2="255" class="arrow"/>
+  <line x1="594" y1="255" x2="614" y2="255" class="arrow"/>
+  <line x1="794" y1="255" x2="814" y2="255" class="arrow"/>
+  <line x1="994" y1="255" x2="1014" y2="255" class="arrow"/>
+  <line x1="1174" y1="255" x2="1194" y2="255" class="arrow"/>
+  <line x1="1324" y1="255" x2="1364" y2="255" class="arrow"/>
+  <line x1="1554" y1="255" x2="1574" y2="255" class="arrow"/>
+
+  <text x="40" y="415" class="subtitle">Each convolution uses a 3 x 3 kernel, stride 1, and padding 1.</text>
+</svg>

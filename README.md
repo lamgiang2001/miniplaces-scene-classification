@@ -36,6 +36,24 @@ pip install -r requirements.txt
 
 Download and extract the MiniPlaces dataset. `--data_root` should point to the folder containing `data/train.txt`, `data/val.txt`, and `data/categories.txt`. Checkpoints and data are not included in this repository.  
 
+### Dataset folder layout 
+
+The label root and image root can be separate folders:
+
+```text
+/path/to/miniplaces-labels/
+└── data/
+    ├── train.txt
+    ├── val.txt
+    └── categories.txt
+
+/path/to/miniplaces-images/
+├── train/
+└── val/
+```
+
+Pass them with `--data_root` and `--image_root`.
+
 ## Training
 
 All models are trained from scratch using cross-entropy loss, the AdamW optimizer, a weight decay of 1e-4, a batch size of 128, and 15 epochs. Test results use the checkpoint with the best validation top-1.
@@ -57,6 +75,20 @@ Use `--seed` to specify the random seed and `--image_root` if images are stored 
 Results (metrics, predictions, and confusion matrices) are saved to `--out_dir` (default `results/`). Use separate output directories for different runs.
 
 To evaluate a saved checkpoint without retraining, add `--eval_only` and specify the corresponding output directory.
+
+### Compare learning-rate runs 
+
+After training the same model at two learning rates, compare their per-epoch validation curves with the standard-library-only plotting script:
+
+```bash
+python plot_lr_comparison.py \
+  results/cnn_full/cnn_metrics.csv \
+  results/cnn_lr_1e-4/cnn_metrics.csv \
+  --labels "lr = 1e-3" "lr = 1e-4" \
+  --output-dir results/cnn_lr_comparison
+```
+
+Each input CSV must contain `epoch`, `val_loss`, `val_top1`, `val_top5`, and `val_macro_f1` columns with matching epoch numbers. The script writes separate validation-loss, top-1 accuracy, top-5 accuracy, and macro-F1 SVGs to the output directory. Accuracy and macro-F1 values are converted from fractions to percentages for the charts. No plotting packages need to be installed.
 
 ## Models
 

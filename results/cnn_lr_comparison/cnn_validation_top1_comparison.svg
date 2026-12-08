@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img">
+<title>Validation Top-1 Accuracy Comparison</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#0f172a}.title{font-size:28px;font-weight:700}.subtitle{font-size:16px;fill:#475569}.axis{font-size:14px;fill:#334155}.legend{font-size:16px;font-weight:600}.grid{stroke:#dbe3ec;stroke-width:1}.axisline{stroke:#64748b;stroke-width:1.5}</style>
+<text x="600.0" y="48" text-anchor="middle" class="title">Validation Top-1 Accuracy Comparison</text>
+<text x="600.0" y="78" text-anchor="middle" class="subtitle">Validation metrics: lr = 1e-3 vs lr = 1e-4</text>
+<line x1="110" y1="615.0" x2="1125" y2="615.0" class="grid"/>
+<text x="96" y="620.0" text-anchor="end" class="axis">0%</text>
+<line x1="110" y1="546.4" x2="1125" y2="546.4" class="grid"/>
+<text x="96" y="551.4" text-anchor="end" class="axis">5%</text>
+<line x1="110" y1="477.9" x2="1125" y2="477.9" class="grid"/>
+<text x="96" y="482.9" text-anchor="end" class="axis">10%</text>
+<line x1="110" y1="409.3" x2="1125" y2="409.3" class="grid"/>
+<text x="96" y="414.3" text-anchor="end" class="axis">15%</text>
+<line x1="110" y1="340.7" x2="1125" y2="340.7" class="grid"/>
+<text x="96" y="345.7" text-anchor="end" class="axis">20%</text>
+<line x1="110" y1="272.1" x2="1125" y2="272.1" class="grid"/>
+<text x="96" y="277.1" text-anchor="end" class="axis">25%</text>
+<line x1="110" y1="203.6" x2="1125" y2="203.6" class="grid"/>
+<text x="96" y="208.6" text-anchor="end" class="axis">30%</text>
+<line x1="110" y1="135.0" x2="1125" y2="135.0" class="grid"/>
+<text x="96" y="140.0" text-anchor="end" class="axis">35%</text>
+<line x1="110" y1="135" x2="110" y2="615" class="axisline"/>
+<line x1="110" y1="615" x2="1125" y2="615" class="axisline"/>
+<line x1="110.0" y1="615" x2="110.0" y2="621" class="axisline"/>
+<text x="110.0" y="642" text-anchor="middle" class="axis">1</text>
+<line x1="255.0" y1="615" x2="255.0" y2="621" class="axisline"/>
+<text x="255.0" y="642" text-anchor="middle" class="axis">3</text>
+<line x1="400.0" y1="615" x2="400.0" y2="621" class="axisline"/>
+<text x="400.0" y="642" text-anchor="middle" class="axis">5</text>
+<line x1="545.0" y1="615" x2="545.0" y2="621" class="axisline"/>
+<text x="545.0" y="642" text-anchor="middle" class="axis">7</text>
+<line x1="690.0" y1="615" x2="690.0" y2="621" class="axisline"/>
+<text x="690.0" y="642" text-anchor="middle" class="axis">9</text>
+<line x1="835.0" y1="615" x2="835.0" y2="621" class="axisline"/>
+<text x="835.0" y="642" text-anchor="middle" class="axis">11</text>
+<line x1="980.0" y1="615" x2="980.0" y2="621" class="axisline"/>
+<text x="980.0" y="642" text-anchor="middle" class="axis">13</text>
+<line x1="1125.0" y1="615" x2="1125.0" y2="621" class="axisline"/>
+<text x="1125.0" y="642" text-anchor="middle" class="axis">15</text>
+<text x="617.5" y="690" text-anchor="middle" class="axis">Epoch</text>
+<text x="28" y="375.0" text-anchor="middle" class="axis" transform="rotate(-90 28 375.0)">Validation top-1 accuracy</text>
+<polyline points="110.0,460.6 182.5,416.1 255.0,382.3 327.5,353.5 400.0,373.9 472.5,330.8 545.0,320.4 617.5,307.5 690.0,289.3 762.5,316.4 835.0,294.4 907.5,307.9 980.0,285.6 1052.5,272.3 1125.0,252.7" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="110.0" cy="460.6" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="182.5" cy="416.1" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="255.0" cy="382.3" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="327.5" cy="353.5" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="400.0" cy="373.9" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="472.5" cy="330.8" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="545.0" cy="320.4" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="617.5" cy="307.5" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="690.0" cy="289.3" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="762.5" cy="316.4" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="835.0" cy="294.4" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="907.5" cy="307.9" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="980.0" cy="285.6" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="1052.5" cy="272.3" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="1125.0" cy="252.7" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="134" y1="155" x2="168" y2="155" stroke="#2563eb" stroke-width="4"/>
+<circle cx="151" cy="155" r="4" fill="#2563eb"/>
+<text x="178" y="160" class="legend">lr = 1e-3</text>
+<polyline points="110.0,416.0 182.5,364.7 255.0,323.0 327.5,301.8 400.0,275.6 472.5,268.0 545.0,249.2 617.5,231.1 690.0,219.6 762.5,202.9 835.0,205.1 907.5,200.3 980.0,198.1 1052.5,181.5 1125.0,188.8" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="110.0" cy="416.0" r="5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="182.5" cy="364.7" r="5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="255.0" cy="323.0" r="5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="327.5" cy="301.8" r="5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="400.0" cy="275.6" r="5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="472.5" cy="268.0" r="5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="545.0" cy="249.2" r="5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="617.5" cy="231.1" r="5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="690.0" cy="219.6" r="5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="762.5" cy="202.9" r="5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="835.0" cy="205.1" r="5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="907.5" cy="200.3" r="5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="980.0" cy="198.1" r="5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="1052.5" cy="181.5" r="5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="1125.0" cy="188.8" r="5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="134" y1="185" x2="168" y2="185" stroke="#ea580c" stroke-width="4"/>
+<circle cx="151" cy="185" r="4" fill="#ea580c"/>
+<text x="178" y="190" class="legend">lr = 1e-4</text>
+<text x="110" y="662" class="subtitle">Higher is better; top-1 accuracy is shown as a percentage.</text>
+</svg>
